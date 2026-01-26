@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chefioo | Manage Dishes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #1f2933;
+            --bg: #fffaf6;
+            --card: #ffffff;
+            --danger: #e74c3c;
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--secondary);
+        }
+
+        /* HEADER */
+        header {
+            padding: 24px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: var(--primary);
+        }
+
+        .back-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        section {
+            padding: 60px 80px;
+        }
+
+        h2 {
+            margin-bottom: 32px;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        /* GRID */
+        .dishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        /* CARD */
+        .dish {
+            background: var(--card);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .dish:hover {
+            transform: translateY(-6px);
+        }
+
+        .dish img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+        }
+
+        .dish h4 {
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .view-btn {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: #fff;
+            margin-left: 8px;
+        }
+
+        .extra-details {
+            display: none;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .label {
+            font-weight: 600;
+        }
+
+        .user {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        footer {
+            padding: 30px;
+            background: var(--secondary);
+            color: #fff;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 900px) {
+            header,
+            section {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Chefioo Admin</h1>
+    <button class="back-btn" onclick="history.back()">← Back</button>
+</header>
+
+<section>
+    <h2>Manage Dishes</h2>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+        <select id="categoryFilter" onchange="filterDishes()">
+            <option value="all">All Categories</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="dessert">Dessert</option>
+        </select>
+
+        <select id="cuisineFilter" onchange="filterDishes()">
+            <option value="all">All Cuisines</option>
+            <option value="indian">Indian</option>
+            <option value="italian">Italian</option>
+            <option value="arabic">Arabic</option>
+            <option value="chinese">Chinese</option>
+        </select>
+    </div>
+
+    <!-- DISH GRID -->
+    <div class="dishes">
+        {% for i in record %}
+        <div class="dish"
+             data-category="{{ i.category|lower }}"
+             data-cuisine="{{ i.cuisine|lower }}">
+
+            <img src="{{ i.image.url }}" alt="Dish">
+            <h4>{{ i.dish_name }}</h4>
+
+            <a class="btn view-btn" onclick="toggleDetails(this)">View Recipe</a>
+
+            <a href="/delete_dish/{{ i.id }}"
+               class="btn delete-btn"
+               onclick="return confirm('Delete this dish permanently?')">
+                Delete
+            </a>
+
+            <div class="extra-details">
+                <p><span class="label">Ingredients:</span> {{ i.ingredients }}</p>
+                <p><span class="label">Instruction:</span> {{ i.instruction }}</p>
+                <p><span class="label">Description:</span> {{ i.description }}</p>
+                <p><span class="label">Category:</span> {{ i.category }}</p>
+                <p><span class="label">Cuisine:</span> {{ i.cuisine }}</p>
+                <p>
+                    <span class="label">Video:</span>
+                    <a href="{{ i.video_link }}" target="_blank">Watch</a>
+                </p>
+                <p class="user">By {{ i.USER_ID.name }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    © 2026 Chefioo Admin Panel
+</footer>
+
+<script>
+function toggleDetails(btn) {
+    const details = btn.nextElementSibling.nextElementSibling;
+    const open = details.style.display === "block";
+    details.style.display = open ? "none" : "block";
+    btn.innerText = open ? "View Recipe" : "Hide Details";
+}
+
+function filterDishes() {
+    const category = categoryFilter.value;
+    const cuisine = cuisineFilter.value;
+
+    document.querySelectorAll(".dish").forEach(card => {
+        const c = card.dataset.category;
+        const cu = card.dataset.cuisine;
+
+        card.style.display =
+            (category === "all" || category === c) &&
+            (cuisine === "all" || cuisine === cu)
+            ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

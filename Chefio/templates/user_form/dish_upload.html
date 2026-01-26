@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chefioo | Upload Dish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ff6b35;
+    --secondary: #1f2933;
+    --bg: #fffaf6;
+    --card: #ffffff;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.25)
+    ),
+    url("static/admin/assets/images/back-bowl.jpg") no-repeat center / cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BACK BUTTON (SEPARATE) */
+.back-btn {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* CARD */
+.container {
+    width: 400px;
+    background: var(--card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+}
+
+.title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+label {
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    margin-bottom: 14px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* SUBMIT */
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+input[type="submit"]:hover {
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<!-- CARD -->
+<div class="container">
+    <div class="title">Upload Dish</div>
+
+    <form action="/dish_upload_post" method="post" enctype="multipart/form-data">
+
+        <label>Dish Name</label>
+        <input type="text" name="textfield" required>
+
+        <label>Image</label>
+        <input type="file" name="fileField" required>
+
+        <label>Ingredients</label>
+        <textarea name="textarea"></textarea>
+
+        <label>Instruction</label>
+        <textarea name="textarea2"></textarea>
+
+        <label>Description</label>
+        <textarea name="textarea3"></textarea>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="dessert">Dessert</option>
+            <option value="snacks">Snacks</option>
+        </select>
+
+        <label>Cuisine</label>
+        <select name="cuisine" required>
+            <option value="">-- Select Cuisine --</option>
+            <option value="indian">Indian</option>
+            <option value="italian">Italian</option>
+            <option value="arabic">Arabic</option>
+            <option value="chinese">Chinese</option>
+            <option value="mexican">Mexican</option>
+        </select>
+
+        <label>Video Link</label>
+        <input type="text" name="textfield5">
+
+        <input type="submit" name="Submit" value="Upload Dish">
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

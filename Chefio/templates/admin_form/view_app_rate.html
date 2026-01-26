@@ -1,0 +1,245 @@
+{#{% extends 'admin_form/index.html' %}#}
+{#{% block body %}#}
+{##}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <p>View App Rate </p>#}
+{#  <table width="308" border="1">#}
+{#    <tr>#}
+{#      <td width="70">username </td>#}
+{#      <td width="70">rating</td>#}
+{#      <td width="70">review</td>#}
+{#      <td width="70">date</td>#}
+{#        <td width="70">Action</td>#}
+{#    </tr>#}
+{#      {% for i in record %}#}
+{#    <tr>#}
+{#      <td>{{ i.USER_ID.name }}</td>#}
+{#      <td>{{ i.rating }}</td>#}
+{#      <td>{{ i.review }}</td>#}
+{#      <td>{{ i.date }}</td>#}
+{#      <td>#}
+{#          {% if i.reply == 'pending' %}#}
+{#          <a href="/reply/{{ i.id }}">Reply</a><br />#}
+{#           {% else %}#}
+{#          <p>{{ i.reply }}</p>#}
+{#          {% endif %}#}
+{#           </td>#}
+{#    </tr>#}
+{#      {% endfor %}#}
+{##}
+{#  </table>#}
+{#</form>#}
+{#<p>&nbsp;</p>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{% extends 'admin_form/index.html' %}
+{% block body %}
+
+{#<style>#}
+{#/* Scrollable Card Container */#}
+{#.card-container {#}
+{#    display: flex;#}
+{#    gap: 20px;#}
+{#    overflow-x: auto;#}
+{#    padding: 20px;#}
+{#    scroll-behavior: smooth;#}
+{#}#}
+{##}
+{#.card-container::-webkit-scrollbar {#}
+{#    height: 8px;#}
+{#}#}
+{#.card-container::-webkit-scrollbar-thumb {#}
+{#    background: #5a5a5a;#}
+{#    border-radius: 10px;#}
+{#}#}
+{##}
+{#/* Individual Card Style */#}
+{#.rating-card {#}
+{#    flex: 0 0 280px;#}
+{#    background: #fff;#}
+{#    border-radius: 15px;#}
+{#    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);#}
+{#    padding: 20px;#}
+{#    transition: transform 0.2s ease;#}
+{#}#}
+{#.rating-card:hover {#}
+{#    transform: translateY(-5px);#}
+{#}#}
+{##}
+{#/* Card content */#}
+{#.rating-card h3 {#}
+{#    margin-bottom: 10px;#}
+{#    color: #333;#}
+{#    font-size: 18px;#}
+{#}#}
+{#.rating-card p {#}
+{#    margin: 5px 0;#}
+{#    color: #555;#}
+{#}#}
+{#.rating-card .rating {#}
+{#    font-weight: bold;#}
+{#    color: #f39c12;#}
+{#}#}
+{#.rating-card .date {#}
+{#    font-size: 13px;#}
+{#    color: #999;#}
+{#}#}
+{#.rating-card .reply {#}
+{#    margin-top: 10px;#}
+{#}#}
+{#.rating-card a {#}
+{#    color: #007bff;#}
+{#    text-decoration: none;#}
+{#    font-weight: 500;#}
+{#}#}
+{#.rating-card a:hover {#}
+{#    text-decoration: underline;#}
+{#}#}
+{#</style>#}
+{##}
+{#<body>#}
+{#    <div class="container">#}
+{#        <h2>View App Ratings</h2>#}
+{#        <div class="card-container">#}
+{#            {% for i in record %}#}
+{#            <div class="rating-card">#}
+{#                <h3>{{ i.USER_ID.name }}</h3>#}
+{#                <p class="rating"> {{ i.rating }}/5</p>#}
+{#                <p>{{ i.review }}</p>#}
+{#                <p class="date">{{ i.date }}</p>#}
+{#                <div class="reply">#}
+{#                    {% if i.reply == 'pending' %}#}
+{#                        <a href="/reply/{{ i.id }}">reply</a>#}
+{#                    {% else %}#}
+{#                        <p><strong>Reply:</strong> {{ i.reply }}</p>#}
+{#                    {% endif %}#}
+{#                </div>#}
+{#            </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{#    </div>#}
+{#</body>#}
+
+
+
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>View App Ratings</title>
+
+<style>
+/* Scrollable Card Container */
+.card-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px;
+    scroll-behavior: smooth;
+}
+
+.card-container::-webkit-scrollbar {
+    height: 8px;
+}
+.card-container::-webkit-scrollbar-thumb {
+    background: #5a5a5a;
+    border-radius: 10px;
+}
+
+/* Individual Card Style */
+.rating-card {
+    flex: 0 0 280px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    transition: transform 0.2s ease;
+}
+.rating-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Card content */
+.rating-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 18px;
+}
+
+.rating-card p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.rating {
+    font-size: 20px;
+    color: #f4c430; /* Golden star color */
+    margin-bottom: 10px;
+}
+
+.rating-card .date {
+    font-size: 13px;
+    color: #999;
+}
+
+.rating-card .reply {
+    margin-top: 10px;
+}
+
+.rating-card a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.rating-card a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>View App Ratings</h2>
+
+        <div class="card-container">
+            {% for i in record %}
+            <div class="rating-card">
+                <h3>{{ i.USER_ID.name }}</h3>
+
+                <!-- ⭐ STAR RATING DISPLAY -->
+                <p class="rating">
+                    {% for s in "12345" %}
+                        {% if forloop.counter <= i.rating %}
+                            ⭐
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </p>
+
+                <p>{{ i.review }}</p>
+                <p class="date">{{ i.date }}</p>
+
+                <div class="reply">
+                    {% if i.reply == 'pending' %}
+                        <a href="/reply/{{ i.id }}">reply</a>
+                    {% else %}
+                        <p><strong>Reply:</strong> {{ i.reply }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</body>
+</html>
+
+
+
+{% endblock %}

@@ -1,0 +1,188 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chefioo Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #1f2933;
+            --bg: #fffaf6;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--secondary);
+        }
+
+        /* HEADER */
+        header {
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 26px;
+        }
+
+        nav a {
+            margin-left: 24px;
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .logout-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 32px;
+        }
+                /* HERO */
+        .hero {
+            padding: 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            margin: 22px 0;
+            color: var(--muted);
+            max-width: 480px;
+        }
+
+        .cta {
+            padding: 14px 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .hero-card {
+            background: var(--card);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-card img {
+            width: 100%;
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+        }
+
+        /* CONTENT */
+        section {
+            padding: 60px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .content-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: var(--secondary);
+            color: #fff;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            header, section {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Chefioo Admin</h1>
+    <nav>
+        <a href="admin_manage_dishes">Manage Dishes</a>
+        <a href="/block#aa">Manage Users</a>
+        <a href="/view_app_rate#aa">App Ratings</a>
+        <a href="/admin_logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Manage the<br><span style="color:var(--primary)">dishes</span></h1>
+        <p>
+        </p>
+        <a href="/admin_manage_dishes" class="cta">manage</a>
+    </div>
+
+    <div class="hero-card">
+        <img src="{% static 'admin/assets/images/welcome-bg.png' %}">
+        <strong>AI Powered Cooking</strong>
+        <p>Snap a dish. Get the recipe. Cook with confidence.</p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section id="aa">
+    <div class="content-card">
+        {% block body %}
+        {% endblock %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © <script>document.write(new Date().getFullYear());</script> Chefioo Admin Panel
+</footer>
+
+</body>
+</html>

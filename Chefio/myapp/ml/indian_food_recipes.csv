@@ -1,0 +1,12 @@
+name,ingredients,instructions,image_url,description,cuisine,course,diet,prep_time
+Dosa,"Rice, Urad dal, Fenugreek seeds, Salt, Water, Oil","Soak rice and urad dal separately. Grind to a smooth batter. Ferment overnight. Add salt. Heat pan, pour batter, spread thin, drizzle oil, cook until crisp.",,,,,,
+Vada,"Urad dal, Green chillies, Ginger, Curry leaves, Onion, Salt, Oil","Soak urad dal, grind to thick batter. Add chopped ingredients and salt. Shape into vadas. Deep fry until golden brown.",,,,,,
+Pongal,"Rice, Moong dal, Black pepper, Cumin seeds, Ginger, Ghee, Cashews, Salt","Cook rice and dal together. Heat ghee, add spices and cashews. Mix with cooked rice-dal. Serve hot.",,,,,,
+Sambar,"Toor dal, Mixed vegetables, Tamarind, Sambar powder, Mustard seeds, Curry leaves, Salt",Cook dal and vegetables. Add tamarind water and sambar powder. Boil well. Temper with mustard seeds and curry leaves.,,,,,,
+Rasam,"Tamarind, Tomato, Pepper, Cumin seeds, Garlic, Curry leaves, Salt",Boil tamarind water with tomato and spices. Do not overboil. Temper and garnish with coriander.,,,,,,
+Biryani,"Basmati rice, Chicken/Vegetables, Yogurt, Spices, Onion, Ginger-garlic paste, Oil",Cook rice separately. Prepare masala with spices and meat/vegetables. Layer rice and masala. Dum cook until done.,,,,,,
+Chapati,"Wheat flour, Water, Salt, Oil",Knead flour with water and salt. Roll into flat discs. Cook on hot tawa until both sides puff.,,,,,,
+Poori,"Wheat flour, Water, Salt, Oil",Knead stiff dough. Roll small discs. Deep fry in hot oil until puffed.,,,,,,
+Upma,"Rava (semolina), Onion, Green chillies, Mustard seeds, Curry leaves, Oil, Salt",Roast rava. Prepare tempering. Add water and salt. Slowly add rava while stirring. Cook until soft.,,,,,,
+Idli,"Rice, Urad dal, Salt, Water",Soak rice and urad dal separately. Grind and mix. Ferment overnight. Steam batter in idli molds to make soft idlis.,,"Soft steamed rice cakes, popular South Indian breakfast",Indian,Breakfast,Vegetarian,12h
+Idli,"Rice, Urad dal, Salt, Water",Soak rice and urad dal separately. Grind and mix. Ferment overnight. Steam batter in idli molds to make soft idlis.,,"Soft steamed rice cakes, popular South Indian breakfast",Indian,Breakfast,Vegetarian,12h

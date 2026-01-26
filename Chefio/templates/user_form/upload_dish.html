@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Dish | Foodfun</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url("static/admin/assets/images/back-bowl.jpg") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: right;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* SEPARATE BACK BUTTON */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            background: rgba(255, 184, 159, 0.8);
+            padding: 25px 30px;
+            border-radius: 15px;
+            width: 380px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-right: 100px;
+            margin-top: 30px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 4px 0;
+            font-size: 16px;
+            color: #fbfdee;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #aaaaaa;
+            border-radius: 6px;
+            font-size: 15px;
+            background: #f4cfc2;
+        }
+
+        input[type="submit"] {
+            background: #ff9f91;
+            color: #727272;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #f66c68;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SEPARATE BACK BUTTON -->
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <div class="container">
+        <div class="title">Upload photo and find out the recipe</div>
+
+        <form action="/upload_dish" method="post" enctype="multipart/form-data">
+            <table>
+                {% csrf_token %}
+
+                <tr>
+                    <td>Image</td>
+                </tr>
+                <tr>
+                    <td><input type="file" name="fileField" required></td>
+                </tr>
+            </table>
+
+            <input type="submit" name="Submit" value="UPLOAD">
+        </form>
+    </div>
+
+</body>
+
+</html>

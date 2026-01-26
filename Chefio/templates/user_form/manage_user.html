@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | Chefioo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --dark: #1f2933;
+            --muted: #6b7280;
+            --bg: #fffaf6;
+            --card: #ffffff;
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+                url("static/img/lime-near-dishes-spices.jpg") no-repeat center/cover;
+            min-height: 100vh;
+            padding: 60px 20px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 8px 16px;
+            background: #fff;
+            color: #222;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+        }
+
+        .back-btn:hover {
+            background: #f5f5f5
+        }
+
+        /* MAIN CARD */
+        .profile-wrapper {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .profile-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .profile-header {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+        }
+
+        .user-info h2 {
+            font-size: 1.6rem;
+            color: var(--dark);
+        }
+
+        .user-info p {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .edit-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .edit-btn:hover {
+            opacity: .9
+        }
+
+        /* DETAILS */
+        .profile-body {
+            padding: 30px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-box {
+            background: #f9fafb;
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid #eee;
+        }
+
+        .detail-box span {
+            display: block;
+            font-size: .75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .detail-box strong {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* DISHES */
+        .dishes {
+            margin-top: 30px;
+        }
+
+        .dishes h3 {
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+        }
+
+        .dish-list {
+            max-height: 230px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .dish-card {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 1px solid #eee;
+        }
+
+        .dish-card img {
+            width: 70px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .dish-card h4 {
+            font-size: .95rem;
+            margin: 0;
+        }
+
+        .dish-card p {
+            font-size: .8rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    </a>
+
+    <div class="profile-wrapper">
+        <div class="profile-card">
+
+            <!-- HEADER -->
+            <div class="profile-header">
+                <div class="user-info">
+                    <img src="{{ record.image.url }}">
+                    <div>
+                        <h2>{{ record.name }}</h2>
+                        <p>Viewing profile details</p>
+                    </div>
+                </div>
+                <a href="/edit_user/{{ record.id }}" class="edit-btn">Edit Profile</a>
+            </div>
+
+            <!-- BODY -->
+            <div class="profile-body">
+
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <span>Full Name</span>
+                        <strong>{{ record.name }}</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Phone</span>
+                        <strong>{{ record.phone }}</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Email</span>
+                        <strong>{{ record.email }}</strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Place</span>
+                        <strong>{{ record.place }}</strong>
+                    </div>
+
+                    <div class="detail-box" style="grid-column:1/-1">
+                        <span>Address</span>
+                        <strong>{{ record.address }}</strong>
+                    </div>
+                </div>
+
+                <!-- MY DISHES -->
+                <div class="dishes">
+                    <h3><i class="fas fa-utensils"></i> My Dishes</h3>
+
+                    <div class="dish-list">
+                        {% for d in dishes %}
+                        <div class="dish-card">
+                            <img src="{{ d.image.url }}">
+                            <div style="flex: 1;">
+                                <h4>{{ d.dish_name }}</h4>
+                                <p>{{ d.description|truncatechars:45 }}</p>
+                                <a href="/view_dish_ratings/{{ d.id }}/"
+                                    style="display:inline-block; margin-top:6px; font-size:12px; color:#ff6b35; font-weight:600; text-decoration:none;">
+                                    <i class="fas fa-star"></i> View Ratings
+                                </a>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p style="color:#777;font-size:.9rem;">No dishes uploaded yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+</body>
+
+</html>

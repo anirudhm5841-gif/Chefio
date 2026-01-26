@@ -1,0 +1,152 @@
+
+
+<style>
+    /* PAGE HEADER */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        font-weight: 600;
+    }
+
+    .home-btn {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .home-btn:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    /* SCROLL AREA */
+    .scroll-area {
+        max-height: 480px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 10px;
+    }
+
+    /* CARD GRID */
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    /* REVIEW CARD */
+    .review-card {
+        background: var(--card);
+        padding: 22px;
+        border-radius: var(--radius);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+    }
+
+    .review-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .review-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .row {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .label {
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .value {
+        color: var(--secondary);
+    }
+
+    /* STAR RATING */
+    .star {
+        font-size: 18px;
+        color: gold;
+        margin-right: 2px;
+    }
+
+    .star.empty {
+        color: #ddd;
+    }
+
+    .review-footer {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+</style>
+
+<!-- HEADER -->
+<div class="page-header">
+    <h2>User App Ratings</h2>
+    <a href="user_page" class="home-btn">Home</a>
+</div>
+
+<!-- CONTENT -->
+<div class="scroll-area">
+    <div class="card-container">
+
+        {% for i in record %}
+        <div class="review-card">
+
+            <div class="review-title">
+                {{ i.USER_ID.name }}
+            </div>
+
+            <div class="row">
+                <span class="label">Rating:</span><br>
+                {% for s in "12345" %}
+                    {% if forloop.counter <= i.rating %}
+                        <span class="star">&#9733;</span>
+                    {% else %}
+                        <span class="star empty">&#9733;</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <span class="label">Review:</span><br>
+                <span class="value">{{ i.review }}</span>
+            </div>
+
+            <div class="review-footer">
+                <div><strong>Date:</strong> {{ i.date }}</div>
+                <div><strong>Reply:</strong> {{ i.reply }}</div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
+

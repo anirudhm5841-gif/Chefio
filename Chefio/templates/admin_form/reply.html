@@ -1,0 +1,122 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/reply_post">#}
+{#  <table width="286" height="88" border="1">#}
+{#    <tr>#}
+{#      <td width="101">Reply</td>#}
+{#      <td width="167"><label>#}
+{#        <input type="text" name="textfield" />#}
+{#      </label></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <td colspan="2"><div align="center">#}
+{#        <input type="submit" name="Submit2" value="Submit" />#}
+{#      </div></td>#}
+{#    </tr>#}
+{#  </table>#}
+{#  <label></label>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reply Form</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: #f5f7f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 350px;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 15px;
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #ffb89f;
+        font-weight: 600;
+    }
+
+    label {
+        font-size: 14px;
+        color: #333;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-top: 6px;
+        margin-bottom: 20px;
+        outline: none;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    input[type="text"]:focus {
+        border-color: #030806;
+        box-shadow: 0 0 4px rgba(45, 143, 111, 0.4);
+    }
+
+    .btn-submit {
+        width: 100%;
+        background: #ff9f91;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #f66c68;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Send Reply</h2>
+
+    <form id="form1" name="form1" method="post" action="/reply_post">
+        <label>Reply</label>
+        <input type="text" name="textfield" placeholder="Type your reply..."/>
+
+        <button type="submit" class="btn-submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

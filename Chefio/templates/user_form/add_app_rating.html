@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chefioo | Add App Rating</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ff6b35;
+    --secondary: #1f2933;
+    --bg: #fffaf6;
+    --card: #ffffff;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BACK BUTTON (SEPARATE) */
+.back-btn {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* CARD */
+.container {
+    width: 360px;
+    background: var(--card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* STAR RATING */
+.star-rating {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.star {
+    font-size: 38px;
+    color: #ddd;
+    margin: 0 4px;
+    transition: 0.25s ease;
+}
+
+.star.selected {
+    color: #fbbf24;
+    transform: scale(1.15);
+}
+
+/* CLEAR BUTTON */
+.clear-rating-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 6px 15px;
+    font-size: 14px;
+    border-radius: 999px;
+    color: var(--secondary);
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: 0.25s ease;
+}
+
+.clear-rating-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* INPUTS */
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 15px;
+    resize: none;
+}
+
+/* SUBMIT BUTTON */
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--primary);
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<!-- CARD -->
+<div class="container">
+    <h2>Add App Rating</h2>
+
+    <form method="post" action="/add_app_rating_post">
+        <input type="hidden" name="rating" id="rating">
+
+        <div class="star-rating">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>
+
+        <button type="button" class="clear-rating-btn" onclick="clearRating()">
+            Clear Rating
+        </button>
+
+        <textarea name="review" rows="4" placeholder="Write your review..."></textarea>
+
+        <input type="submit" value="Submit Rating" class="btn">
+    </form>
+</div>
+
+<script>
+const stars = document.querySelectorAll('.star');
+const ratingInput = document.getElementById('rating');
+
+stars.forEach(star => {
+    star.addEventListener('click', () => {
+        const value = star.dataset.value;
+        ratingInput.value = value;
+
+        stars.forEach(s => s.classList.remove('selected'));
+        for (let i = 0; i < value; i++) {
+            stars[i].classList.add('selected');
+        }
+    });
+});
+
+function clearRating() {
+    ratingInput.value = "";
+    stars.forEach(s => s.classList.remove('selected'));
+}
+
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,148 @@
+
+
+{% include "user_form/header.html" %}
+<style>
+:root {
+    --primary: #ff6b35;
+    --secondary: #1f2933;
+    --bg: #fffaf6;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --radius: 18px;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.section-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section-container h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: var(--secondary);
+}
+
+/* MAIN RESULT CARD */
+.section-box {
+    display: flex;
+    gap: 28px;
+    background: var(--card);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease;
+}
+
+.section-box img {
+    width: 260px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    flex-shrink: 0;
+}
+
+/* DETAILS */
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.details h3 {
+    margin: 0;
+    font-size: 26px;
+    color: var(--secondary);
+}
+
+/* TEXT CONTENT */
+.info p {
+    margin: 6px 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* VIDEO LINK */
+.vid {
+    margin-top: 12px;
+}
+
+.vid a {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vid a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .section-box {
+        flex-direction: column;
+    }
+
+    .section-box img {
+        width: 100%;
+        height: 220px;
+    }
+}
+</style>
+
+
+
+
+
+<div class="section-container">
+    
+<h2>View Result</h2>
+    <div class="section-box">
+        <img src="{{ image_path }}" alt="Predicted Dish Image">
+        <div class="details">
+            <h3>{{ food_name }}</h3>
+            <div class="info">
+                {% if description %}
+                <p><span class="label">Description:</span> {{ description }}</p>
+                {% endif %}
+                <p><span class="label">Ingredients:</span><br> {{ ingredients|linebreaksbr }}</p>
+                {% if steps %}
+                <p><span class="label">Instructions:</span><br> {{ steps|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+            <!--Rendered only if vedio link is available | use for future database integrations-->
+            {% if video_link %}
+            <div class="vid">
+                <span class="label">Video Tutorial:</span>
+                <a href="{{ video_link }}" target="_blank">Watch Here</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+

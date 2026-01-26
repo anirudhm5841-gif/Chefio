@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chefioo | Edit Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root {
+    --primary: #ff6b35;
+    --secondary: #1f2933;
+    --card: #ffffff;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+                url("static/img/687912.jpg") no-repeat center / cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BACK BUTTON — SEPARATE */
+.back-btn {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* CARD */
+.form-card {
+    width: 480px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+}
+
+/* HEADER */
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* FORM */
+table {
+    width: 100%;
+}
+
+td {
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+td:first-child {
+    font-weight: 500;
+    color: #444;
+    width: 35%;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+/* FILE INPUT */
+input[type="file"] {
+    display: none;
+}
+
+.file-input-label {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.file-input-label.selected {
+    background: #2ecc71;
+}
+
+/* SUBMIT */
+input[type="submit"] {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+input[type="submit"]:hover {
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<div class="form-card">
+
+    <div class="form-header">
+        <i class="fas fa-user-edit"></i>
+        <h2>Edit My Details</h2>
+    </div>
+
+    <form action="/edit_user_post" method="post" enctype="multipart/form-data" id="form1" onsubmit="return validateForm()">
+        <table>
+
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="textfield" value="{{ record.name }}" required></td>
+            </tr>
+
+            <tr>
+                <td>Phone</td>
+                <td>
+                    <input type="text" name="textfield2" value="{{ record.phone }}"
+                           pattern="[6789][0-9]{9}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="textfield3" value="{{ record.email }}" required></td>
+            </tr>
+
+            <tr>
+                <td>Image</td>
+                <td>
+                    <img src="{{ record.image.url }}" height="90"><br><br>
+                    <input type="file" name="file" id="imageFile" accept="image/*" onchange="updateFileLabel(this)">
+                    <label for="imageFile" class="file-input-label" id="imageLabel">Choose Image</label>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Address</td>
+                <td><input type="text" name="textfield4" value="{{ record.address }}"></td>
+            </tr>
+
+            <tr>
+                <td>Place / Region</td>
+                <td><input type="text" name="textfield5" value="{{ record.place }}"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Save Changes">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+function updateFileLabel(input) {
+    const label = document.getElementById("imageLabel");
+    if (input.files.length) {
+        label.textContent = "Image Selected";
+        label.classList.add("selected");
+    } else {
+        label.textContent = "Choose Image";
+        label.classList.remove("selected");
+    }
+}
+
+function validateForm() {
+    const file = document.getElementById("imageFile");
+    if (!file.files.length) {
+        alert("Please select an image");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>

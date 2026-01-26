@@ -1,0 +1,427 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <!-- Required Meta Tags -->#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <meta http-equiv="X-UA-Compatible" content="ie=edge">#}
+{##}
+{#    <!-- Page Title -->#}
+{#    <title>Chefio</title>#}
+{##}
+{#    <!-- Favicon -->#}
+{#    <link rel="shortcut icon" href="static/admin/assets/images/logo/chef-logo.jpg" type="image/x-icon">#}
+{##}
+{#    <!-- CSS Files -->#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/animate-3.7.0.css">#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/font-awesome-4.7.0.min.css">#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/bootstrap-4.1.3.min.css">#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/owl-carousel.min.css">#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/jquery.datetimepicker.min.css">#}
+{#    <link rel="stylesheet" href="../../static/admin/assets/css/style.css">#}
+{#</head>#}
+{#<body>#}
+{#    <!-- Preloader Starts -->#}
+{#    <div class="preloader">#}
+{#        <div class="spinner"></div>#}
+{#    </div>#}
+{#    <!-- Preloader End -->#}
+{##}
+{#    <!-- Header Area Starts -->#}
+{#	<header class="header-area">#}
+{#        <div class="container">#}
+{#            <div class="row">#}
+{#                <div class="col-lg-2">#}
+{#                    <div class="logo-area">#}
+{#                        <a href="user_page"><img src="static/admin/assets/images/logo/chefio-logo.jpg" alt="logo"></a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-10">#}
+{#                    <div class="custom-navbar">#}
+{#                        <span></span>#}
+{#                        <span></span>#}
+{#                        <span></span>#}
+{#                    </div>  #}
+{#                    <div class="main-menu">#}
+{#                        <ul>#}
+{#                            <li><a href="/manage_user">my profile</a></li>#}
+{#                            <li><a href="/dish_upload">upload dish</a></li>#}
+{#                            <li><a href="/upload_dish">search</a></li>#}
+{#                            <li><a href="/view_result">view dish</a></li>#}
+{#                            <li><a href="/view_dish">view dish</a></li>#}
+{#                            <li><a href="/add_app_rating">add app rating</a></li>#}
+{#                            <li><a href="/view_app_rate_user#aa">view app rating</a></li>#}
+{#                            <li><a href="/user_logout">LogOut</a></li>#}
+{#                        </ul>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </header>#}
+{#    <!-- Header Area End -->#}
+{##}
+{#    <!-- Banner Area Starts -->#}
+{#    <section class="banner-area text-center">#}
+{#        <div class="container">#}
+{#            <div class="row">#}
+{#                <div class="col-lg-12">#}
+{#                    <h6>the most interesting foods in the world</h6>#}
+{#                    <h1>Discover the <span class="prime-color">flavors</span><br>  #}
+{#                    <span class="style-change">of <span class="prime-color">World</span></span></h1>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </section>#}
+{#    <!-- Banner Area End -->#}
+{##}
+{#    <!-- Welcome Area Starts -->#}
+{#    <section class="welcome-area section-padding2">#}
+{#        <div class="container-fluid">#}
+{#            <div class="row">#}
+{#                <div class="col-md-6 align-self-center">#}
+{#                    <div class="welcome-img">#}
+{#                        <img src="../../static/admin/assets/images/welcome-bg.png" class="img-fluid" alt="">#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-md-6 align-self-center">#}
+{#                    <div class="welcome-text mt-5 mt-md-0">#}
+{#                        <h3><span class="style-change">welcome</span> <br>to Chefio</h3>#}
+{#                        <p class="pt-3">Created god gathered don't you yielding herb you had. And isn't, god was saw. Dominion. Great sixth for in unto was. Open can't tree am waters brought. Divide after there. Was.</p>#}
+{#                        <p>Created god gathered don't you yielding herb you had. And isn't, god was saw. Dominion. Great sixth for in unto was. Open can't tree waters brought. Divide after there. Was. Created god gathered don't you yielding herb you had. And isn't god.</p>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </section>#}
+{##}
+{#    <!-- Table Area Starts -->#}
+{#    <section class="table-area section-padding" id="aa">#}
+{#        <div class="container">#}
+{#             {% block body %}#}
+{#            {% endblock %}#}
+{##}
+{#        </div>#}
+{#    </section>#}
+{#    <!-- Table Area End -->#}
+{##}
+{##}
+{#    <!-- Footer Area Starts -->#}
+{#    <style>#}
+{#        .footer {#}
+{#    background: #111;#}
+{#    color: #eee;#}
+{#    font-family: "Poppins", sans-serif;#}
+{#    padding-top: 40px;#}
+{#    padding-bottom: 10px; /* Reduced to show bottom text properly */#}
+{#}#}
+{##}
+{#/* Logo */#}
+{#.footer-logo {#}
+{#    width: 110px;#}
+{#    border-radius: 10px;#}
+{#    object-fit: cover;#}
+{#}#}
+{##}
+{#/* About Text */#}
+{#.footer-about-text {#}
+{#    font-size: 14px;#}
+{#    max-width: 600px;#}
+{#    line-height: 1.6;#}
+{#    color: #ccc;#}
+{#    margin: 15px auto 0 auto;#}
+{#    text-align: center;#}
+{#}#}
+{##}
+{#/* Section Padding */#}
+{#.section-padding {#}
+{#    padding: 30px 0; /* LESS padding = more compact */#}
+{#}#}
+{##}
+{#/* Footer Bottom */#}
+{#.footer-bottom {#}
+{#    text-align: center;#}
+{#    margin-top: 10px;#}
+{#    padding: 10px 0; /* Reduced for clean look */#}
+{#    border-top: 1px solid #333;#}
+{#}#}
+{##}
+{#.footer-bottom p {#}
+{#    margin: 4px 0; /* Brings lines close together */#}
+{#    font-size: 13px;#}
+{#    color: #bbb;#}
+{#}#}
+{##}
+{#.footer-bottom .credit {#}
+{#    opacity: 0.85;#}
+{#}#}
+{#.footer-area {#}
+{#    clear: both;#}
+{#    position: relative;#}
+{#    z-index: 1;#}
+{#    margin-top: 0 !important;#}
+{#    padding-top: 40px !important;#}
+{#}#}
+{##}
+{#.footer {#}
+{#    position: relative;#}
+{#}#}
+{##}
+{#    </style>#}
+{#    <footer class="footer-area footer">#}
+{#    <div class="footer-widget section-padding">#}
+{#        <div class="container">#}
+{#            <div class="row">#}
+{##}
+{#                <!-- Logo + About -->#}
+{#                <div class="col-md-12 text-center">#}
+{#                    <div class="single-widget single-widget1">#}
+{#                        <a href="index.html">#}
+{#                            <img src="static/admin/assets/images/logo/c-logo.jpg"#}
+{#                                 alt="Chefio Logo" class="footer-logo">#}
+{#                        </a>#}
+{##}
+{#                        <p class="footer-about-text mt-3">#}
+{#                            Chefio helps you discover delicious recipes instantly by simply uploading#}
+{#                            a food image. Powered by smart image recognition, Chefio makes cooking#}
+{#                            easier, faster, and more fun!#}
+{#                        </p>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Bottom Line -->#}
+{#    <div class="footer-bottom">#}
+{#        <p>© 2025 Chefio. All Rights Reserved.</p>#}
+{#        <p class="credit">Designed with ❤</p>#}
+{#    </div>#}
+{#</footer>#}
+{##}
+{##}
+{#    <!-- Footer Area End -->#}
+{##}
+{##}
+{#    <!-- Javascript -->#}
+{#    <script src="../../static/admin/assets/js/vendor/jquery-2.2.4.min.js"></script>#}
+{#	<script src="../../static/admin/assets/js/vendor/bootstrap-4.1.3.min.js"></script>#}
+{#    <script src="../../static/admin/assets/js/vendor/wow.min.js"></script>#}
+{#    <script src="../../static/admin/assets/js/vendor/owl-carousel.min.js"></script>#}
+{#    <script src="../../static/admin/assets/js/vendor/jquery.datetimepicker.full.min.js"></script>#}
+{#    <script src="../../static/admin/assets/js/vendor/jquery.nice-select.min.js"></script>#}
+{#    <script src="../../static/admin/assets/js/main.js"></script>#}
+{#</body>#}
+{#</html>#}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chefioo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Base Variables -->
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #1f2933;
+            --bg: #fffaf6;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--secondary);
+        }
+
+        /* HEADER */
+        header {
+            padding: 24px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header img {
+            height: 48px;
+            border-radius: 8px;
+        }
+
+        nav a {
+            margin-left: 26px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            margin-left: 26px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            margin: 22px 0;
+            color: var(--muted);
+            max-width: 480px;
+        }
+
+        .cta {
+            padding: 14px 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .hero-card {
+            background: var(--card);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-card img {
+            width: 100%;
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+        }
+
+        /* CONTENT AREA */
+        .content-area {
+            padding: 60px 80px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--secondary);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            header,
+            .hero,
+            .content-area {
+                padding: 32px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="user_page">
+        <img src="{% static 'admin/assets/images/logo/chefio-logo.jpg' %}">
+    </a>
+
+    <nav>
+        <a href="/manage_user">My Profile</a>
+        <a href="/dish_upload">Upload Dish</a>
+        <a href="/upload_dish">Search</a>
+        <a href="/view_dish">View Dishes</a>
+        <a href="/add_app_rating">Rate App</a>
+        <a href="/view_app_rate_user#aa">Ratings</a>
+        <a href="/user_logout" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Discover Amazing<br><span style="color:var(--primary)">Flavors</span></h1>
+        <p>
+            Upload a food image and instantly get recipes powered by smart recognition.
+        </p>
+        <a href="/upload_dish" class="cta">Try Now</a>
+    </div>
+
+    <div class="hero-card">
+        <img src="{% static 'admin/assets/images/welcome-bg.png' %}">
+        <strong>AI Powered Cooking</strong>
+        <p>Snap a dish. Get the recipe. Cook with confidence.</p>
+    </div>
+</section>
+
+<!-- DYNAMIC CONTENT -->
+<section class="content-area">
+    <div class="card">
+        {% block body %}
+        {% endblock %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Chefioo. All Rights Reserved.</p>
+    <p>Designed with ❤️</p>
+</footer>
+
+</body>
+</html>
+

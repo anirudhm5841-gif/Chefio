@@ -1,0 +1,595 @@
+<!--Styling starts here-->
+<style>
+    *,
+    *:before,
+    *:after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+        background: #ffff
+    }
+
+    .error {
+        color: red;
+        font-size: 12px;
+        margin-top: 3px;
+        display: block;
+        height: 14px;
+    }
+
+
+    input,
+    button {
+        border: none;
+        outline: none;
+        background: none;
+        font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+    }
+
+    .tip {
+        font-size: 20px;
+        margin: 40px auto 50px;
+        text-align: center;
+    }
+
+    .cont {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        width: 900px;
+        height: 550px;
+        margin: 0 auto 100px;
+        background: #fff;
+        box-shadow: -10px -10px 15px rgba(255, 255, 255, 0.3), 10px 10px 15px rgba(70, 70, 70, 0.15), inset -10px -10px 15px rgba(255, 255, 255, 0.3), inset 10px 10px 15px rgba(70, 70, 70, 0.15);
+    }
+
+    .form {
+        position: relative;
+        width: 640px;
+        height: 100%;
+        -webkit-transition: -webkit-transform 1.2s ease-in-out;
+        transition: -webkit-transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
+        padding: 50px 30px 0;
+    }
+
+    .sub-cont {
+        overflow: hidden;
+        position: absolute;
+        left: 640px;
+        top: 0;
+        width: 900px;
+        height: 100%;
+        padding-left: 260px;
+        background: #fff;
+        -webkit-transition: -webkit-transform 1.2s ease-in-out;
+        transition: -webkit-transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
+    }
+
+    .cont.s--signup .sub-cont {
+        -webkit-transform: translate3d(-640px, 0, 0);
+        transform: translate3d(-640px, 0, 0);
+    }
+
+    button {
+        display: block;
+        margin: 0 auto;
+        width: 260px;
+        height: 36px;
+        border-radius: 30px;
+        color: #fff;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .img {
+        overflow: hidden;
+        z-index: 2;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 260px;
+        height: 100%;
+        padding-top: 360px;
+    }
+
+    .img:before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 900px;
+        height: 100%;
+        background-image: url("ext.jpg");
+        opacity: .8;
+        background-size: cover;
+        -webkit-transition: -webkit-transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
+    }
+
+    .img:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    .cont.s--signup .img:before {
+        -webkit-transform: translate3d(640px, 0, 0);
+        transform: translate3d(640px, 0, 0);
+    }
+
+    .img__text {
+        z-index: 2;
+        position: absolute;
+        left: 0;
+        top: 50px;
+        width: 100%;
+        padding: 0 20px;
+        text-align: center;
+        color: #fff;
+        -webkit-transition: -webkit-transform 1.2s ease-in-out;
+        transition: -webkit-transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out;
+        transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
+    }
+
+    .img__text h2 {
+        margin-bottom: 10px;
+        font-weight: normal;
+    }
+
+    .img__text p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .cont.s--signup .img__text.m--up {
+        -webkit-transform: translateX(520px);
+        transform: translateX(520px);
+    }
+
+    .img__text.m--in {
+        -webkit-transform: translateX(-520px);
+        transform: translateX(-520px);
+    }
+
+    .cont.s--signup .img__text.m--in {
+        -webkit-transform: translateX(0);
+        transform: translateX(0);
+    }
+
+    .img__btn {
+        overflow: hidden;
+        z-index: 2;
+        position: relative;
+        width: 100px;
+        height: 36px;
+        margin: 0 auto;
+        background: transparent;
+        color: #fff;
+        text-transform: uppercase;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .img__btn:after {
+        content: '';
+        z-index: 2;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        border: 2px solid #fff;
+        border-radius: 30px;
+    }
+
+    .img__btn span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: -webkit-box;
+        display: flex;
+        -webkit-box-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        -webkit-transition: -webkit-transform 1.2s;
+        transition: -webkit-transform 1.2s;
+        transition: transform 1.2s;
+        transition: transform 1.2s, -webkit-transform 1.2s;
+    }
+
+    .img__btn span.m--in {
+        -webkit-transform: translateY(-72px);
+        transform: translateY(-72px);
+    }
+
+    .cont.s--signup .img__btn span.m--in {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+
+    .cont.s--signup .img__btn span.m--up {
+        -webkit-transform: translateY(72px);
+        transform: translateY(72px);
+    }
+
+    h2 {
+        width: 100%;
+        font-size: 26px;
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        width: 260px;
+        margin: 25px auto 0;
+        text-align: center;
+    }
+
+    label span {
+        font-size: 12px;
+        color: #cfcfcf;
+        text-transform: uppercase;
+    }
+
+    input {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        padding-bottom: 5px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        text-align: center;
+    }
+
+    .forgot-pass {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 12px;
+        color: #cfcfcf;
+    }
+
+    .submit {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        background: #d4af7a;
+        text-transform: uppercase;
+    }
+
+    .fb-btn {
+        border: 2px solid #d3dae9;
+        color: #8fa1c7;
+    }
+
+    .fb-btn span {
+        font-weight: bold;
+        color: #455a81;
+    }
+
+    .sign-in {
+        -webkit-transition-timing-function: ease-out;
+        transition-timing-function: ease-out;
+    }
+
+    .cont.s--signup .sign-in {
+        -webkit-transition-timing-function: ease-in-out;
+        transition-timing-function: ease-in-out;
+        -webkit-transition-duration: 1.2s;
+        transition-duration: 1.2s;
+        -webkit-transform: translate3d(640px, 0, 0);
+        transform: translate3d(640px, 0, 0);
+    }
+
+    .sign-up {
+        -webkit-transform: translate3d(-900px, 0, 0);
+        transform: translate3d(-900px, 0, 0);
+    }
+
+    .cont.s--signup .sign-up {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+
+    /* Make the sign-up section scrollable */
+    .sign-up {
+        overflow-y: auto;
+        /* Enable vertical scroll */
+        max-height: 100%;
+        /* Keep it inside parent container */
+        padding-right: 10px;
+        /* Avoid scrollbar overlap with content */
+        scrollbar-width: thin;
+        /* Slim scrollbar for Firefox */
+    }
+
+    /* Optional: smooth, neat scrollbar for Chrome/Edge */
+    .sign-up::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sign-up::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+    }
+
+
+
+
+
+
+    .custom-file-upload {
+        display: block;
+        width: 260px;
+        margin: 25px auto 0;
+        text-align: center;
+    }
+
+    #image {
+        display: none;
+        /* hides the native choose file text/button */
+    }
+
+
+    .custom-file-upload .fake-input {
+        margin-top: 5px;
+        padding-bottom: 5px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        text-align: center;
+        color: #cfcfcf;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+
+    .custom-file-upload .fake-input:hover {
+        color: #d4af7a;
+    }
+
+    #image:valid+.fake-input {
+        color: #d4af7a;
+        /* changes color once a file is chosen */
+    }
+</style>
+<br>
+<br>
+
+<div class="cont">
+
+    <div class="form sign-in">
+        <form action="/login_post" method="post" enctype="multipart/form-data">
+
+            <h2>Welcome</h2>
+            <label>
+                <span>Username</span>
+                <input type="text" name="textfield" />
+                <small class="error"></small>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" />
+                <small class="error"></small>
+            </label>
+            <p class="forgot-pass">Forgot password?</p>
+            <button type="submit" class="submit">Sign In</button>
+        </form>
+    </div>
+
+    <div class="sub-cont">
+        <div class="img">
+            <div class="img__text m--up">
+
+                <h3>Don't have an account? Please Sign up!</h3>
+            </div>
+            <div class="img__text m--in">
+
+                <h3>If you already has an account, just sign in.</h3>
+            </div>
+            <div class="img__btn">
+                <span class="m--up">Sign Up</span>
+                <span class="m--in">Sign In</span>
+            </div>
+        </div>
+        <div class="form sign-up">
+            <form action="{% url 'reg_page_post' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <h2>Create your Account</h2>
+
+                <label>
+                    <span>Name</span>
+                    <input type="text" name="textfield" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Phone Number</span>
+                    <input type="text" name="textfield2" required pattern="[6789][0-9]{9}" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="textfield3" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Address</span>
+                    <input type="text" name="textfield4" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Place</span>
+                    <input type="text" name="textfield5" />
+                    <small class="error"></small>
+                </label>
+                <label class="custom-file-upload">
+                    <span>Image</span>
+                    <input type="file" name="fileField" id="image" accept="image/*" />
+                    <div class="fake-input">Choose Image</div>
+                    <small class="error"></small>
+                </label>
+
+
+                <label>
+                    <span>Username</span>
+                    <input type="text" name="textfield6" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="text" name="textfield7" />
+                    <small class="error"></small>
+                </label>
+                <label>
+                    <span>Confirm Password</span>
+                    <input type="text" name="textfield9" />
+                    <small class="error"></small>
+                </label>
+                <button type="submit" name="Submit" class="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Make the fake input trigger file dialog once
+    document.querySelector('.fake-input').addEventListener('click', function () {
+        document.getElementById('image').click();
+    });
+    document.querySelector('.img__btn').addEventListener('click', function () {
+        document.querySelector('.cont').classList.toggle('s--signup');
+    });
+
+
+    document.getElementById('image').addEventListener('change', function () {
+        const fakeInput = document.querySelector('.fake-input');
+        const file = this.files[0];
+
+        if (!file) {
+            fakeInput.textContent = "Choose Image";
+            fakeInput.style.color = "#cfcfcf";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            fakeInput.textContent = "Invalid file";
+            fakeInput.style.color = "red";
+            this.value = "";
+            return;
+        }
+
+        fakeInput.textContent = "Image Selected";
+        fakeInput.style.color = "#d4af7a";
+    });
+
+
+
+    document.querySelector('.sign-up form').addEventListener('submit', function (e) {
+
+        let valid = true;
+
+        const name = document.querySelector('input[name="textfield"]');
+        const phone = document.querySelector('input[name="textfield2"]');
+        const email = document.querySelector('input[name="textfield3"]');
+        const password = document.querySelector('input[name="textfield7"]');
+        const cpassword = document.querySelector('input[name="textfield9"]');
+
+        const showError = (input, message) => {
+            const error = input.parentElement.querySelector('.error');
+            error.textContent = message;
+            error.style.color = "red";
+            valid = false;
+        };
+
+        const clearError = (input) => {
+            const error = input.parentElement.querySelector('.error');
+            error.textContent = "";
+        };
+
+        // Name
+        if (name.value.trim() === "") {
+            showError(name, "Name is required");
+        } else {
+            clearError(name);
+        }
+
+        // Phone validation (10 digits)
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!phoneRegex.test(phone.value.trim())) {
+            showError(phone, "Enter a valid 10-digit phone number");
+        } else {
+            clearError(phone);
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value.trim())) {
+            showError(email, "Enter a valid email address");
+        } else {
+            clearError(email);
+        }
+
+
+        // Image Validation
+        // Image Validation
+        const image = document.querySelector('input[name="fileField"]');
+
+        if (!image.files || image.files.length === 0) {
+            showError(image, "Please select an image");
+        } else {
+            const file = image.files[0];
+
+            // Check MIME type
+            if (!file.type.startsWith("image/")) {
+                showError(image, "Only image files are allowed");
+                image.value = ""; // reset invalid file
+                document.querySelector('.fake-input').textContent = "Choose Image";
+            } else {
+                clearError(image);
+            }
+        }
+
+
+
+        // Password validation (7–12 chars)
+        const passwordValue = password.value.trim();
+
+        if (passwordValue.length < 7 || passwordValue.length > 12) {
+            showError(password, "Password must be between 7 and 12 characters");
+        } else if (!/[A-Z]/.test(passwordValue)) {
+            showError(password, "Password must contain at least one uppercase letter");
+        } else if (!/\d/.test(passwordValue)) {
+            showError(password, "Password must contain at least one number");
+        } else if (!/[@$!%*?&#]/.test(passwordValue)) {
+            showError(password, "Password must contain at least one special character");
+        } else {
+            clearError(password);
+        }
+
+
+        // Confirm Password
+        if (cpassword.value !== password.value) {
+            showError(cpassword, "Passwords do not match");
+        } else {
+            clearError(cpassword);
+        }
+
+        if (!valid) {
+            e.preventDefault();
+        }
+    });
+</script>

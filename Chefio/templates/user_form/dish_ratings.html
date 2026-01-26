@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chefioo | Dish Ratings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #1f2933;
+            --bg: #fffaf6;
+            --card: #ffffff;
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--secondary);
+            padding: 40px 20px;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            padding: 6px 16px;
+            border-radius: 99px;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* REVIEWS */
+        .review-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #eee;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .reviewer {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .stars {
+            color: #ffb400;
+            font-weight: bold;
+        }
+
+        .review-text {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #999;
+            display: block;
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: #888;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div class="header">
+            <img src="{{ dish.image.url }}" alt="Dish Image">
+            <h2>{{ dish.dish_name }}</h2>
+            <p>User Feedback & Ratings</p>
+        </div>
+
+        <div class="reviews-list">
+            {% for r in reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer">{{ r.USER_ID.name }}</span>
+                    <span class="stars">★ {{ r.rating }}</span>
+                </div>
+                <span class="date">{{ r.date }}</span>
+
+                <!-- OWNER REPLY -->
+                {% if r.reply and r.reply != 'pending' %}
+                <div class="reply-box"
+                    style="margin-top: 15px; background: #fff3e0; padding: 15px; border-radius: 8px; border-left: 4px solid #ff6b35;">
+                    <div style="font-weight: 600; color: #ff6b35; font-size: 13px; margin-bottom: 5px;">Owner's Reply:
+                    </div>
+                    <p style="font-size: 14px; font-style: italic; color: #555;">{{ r.reply }}</p>
+                </div>
+                {% else %}
+                <!-- Reply Form (Only for Owner) -->
+                <div style="margin-top: 15px; border-top: 1px dashed #ddd; padding-top: 15px;">
+                    <form action="/reply_dish_rating" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="rating_id" value="{{ r.id }}">
+                        <textarea name="reply" rows="2" placeholder="Write a reply..." required
+                            style="width: 100%; border: 1px solid #ddd; padding: 10px; border-radius: 8px; font-family: inherit; font-size: 13px; resize: vertical;"></textarea>
+                        <button type="submit"
+                            style="margin-top: 8px; background: #ff6b35; color: #fff; border: none; padding: 6px 14px; border-radius: 99px; cursor: pointer; font-size: 13px; font-weight: 600;">Post
+                            Reply</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="no-reviews">
+                <h3>No ratings yet</h3>
+                <p>This dish hasn't received any reviews yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+</body>
+
+</html>
